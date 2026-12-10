@@ -1,0 +1,15 @@
+# One command: docker compose up --build   (API on :5000, MongoDB on :27017)
+services:
+  mongo:
+    image: mongo:7
+    volumes: [mongo_data:/data/db]
+  api:
+    build: ./server
+    ports: ["5000:5000"]
+    environment:
+      MONGO_URI: mongodb://mongo:27017/autoparts_hub
+      JWT_SECRET: change_me_in_real_deployments
+      CLIENT_URL: http://localhost:5173
+    depends_on: [mongo]
+    volumes: [uploads:/app/uploads]
+volumes: { mongo_data: {}, uploads: {} }

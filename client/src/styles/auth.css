@@ -1,0 +1,200 @@
+
+
+
+
+a { text-decoration: none; color: inherit; }
+h1, h2 { font-family: var(--font-display); font-weight: 700; }
+
+::selection { background: var(--blueprint); color: var(--ink); }
+
+:focus-visible { outline: 2px solid var(--blueprint); outline-offset: 2px; }
+
+/* ---------- shared card shell ---------- */
+
+.auth-container { width: 100%; display: flex; justify-content: center; }
+
+.auth-card {
+    width: 440px;
+    max-width: 100%;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    padding: 44px 40px;
+    position: relative;
+    animation: cardIn .5s var(--ease);
+}
+
+@keyframes cardIn { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+
+.auth-card::before,
+.auth-card::after {
+    content: '';
+    position: absolute;
+    width: 20px; height: 20px;
+    border: 2px solid var(--blueprint);
+}
+.auth-card::before { top: -1px; left: -1px; border-right: none; border-bottom: none; }
+.auth-card::after { bottom: -1px; right: -1px; border-left: none; border-top: none; }
+
+.auth-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--font-display);
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--paper);
+    margin-bottom: 34px;
+}
+
+.auth-logo svg { width: 28px; height: 28px; color: var(--blueprint); }
+
+.auth-card h1 { font-size: 26px; margin-bottom: 8px; color: var(--paper); }
+
+.auth-subtitle { color: var(--steel); font-size: 14px; margin-bottom: 30px; line-height: 1.5; }
+
+.form-group { margin-bottom: 18px; }
+
+.form-group label {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: var(--steel);
+    margin-bottom: 8px;
+}
+
+.form-group input, .checkout-card textarea {
+    width: 100%;
+    padding: 14px 15px;
+    background: var(--panel-raised);
+    border: 1px solid var(--line);
+    color: var(--paper);
+    border-radius: var(--radius);
+    outline: none;
+    font-family: var(--font-body);
+    font-size: 14px;
+    transition: border-color .25s, box-shadow .25s;
+}
+
+.form-group input:focus, .checkout-card textarea:focus {
+    border-color: var(--blueprint);
+    box-shadow: 0 0 0 3px rgba(79,209,255,.12);
+}
+
+.form-group input::placeholder, .checkout-card textarea::placeholder { color: var(--steel-dim); }
+
+.auth-button {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    background: var(--blueprint);
+    color: var(--ink);
+    border-radius: var(--radius);
+    font-size: 14.5px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 6px;
+    transition: .25s var(--ease);
+    font-family: var(--font-body);
+}
+
+.auth-button:hover { background: var(--paper); transform: translateY(-2px); }
+
+.auth-message {
+    margin-top: 16px;
+    font-size: 13px;
+    min-height: 18px;
+    font-family: var(--font-mono);
+}
+
+.auth-switch { margin-top: 18px; text-align: center; font-size: 13.5px; color: var(--steel); }
+.auth-switch a { color: var(--blueprint); font-weight: 600; }
+.auth-switch a:hover { text-decoration: underline; }
+
+/* ---------- checkout page ---------- */
+
+.checkout-container { width: 100%; max-width: 1100px; }
+
+.checkout-header { text-align: center; margin-bottom: 40px; }
+.checkout-header .auth-logo { justify-content: center; }
+.checkout-header h1 { font-size: 32px; margin-bottom: 8px; }
+.checkout-header p { color: var(--steel); font-size: 14px; }
+
+.checkout-grid {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 26px;
+    align-items: start;
+}
+
+.checkout-card {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    padding: 34px;
+}
+
+.checkout-card h2 { font-size: 18px; margin-bottom: 22px; color: var(--paper); }
+
+.checkout-card .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+.payment-title { margin-top: 6px !important; }
+
+.payment-options { display: flex; flex-direction: column; gap: 10px; margin-bottom: 24px; }
+
+.payment-option {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    cursor: pointer;
+    transition: .25s;
+    font-size: 14px;
+}
+
+.payment-option:has(input:checked) { border-color: var(--blueprint); background: rgba(79,209,255,.06); }
+.payment-option input { accent-color: var(--blueprint); width: 16px; height: 16px; }
+
+.order-summary-card { position: sticky; top: 20px; }
+
+.checkout-item {
+    display: flex;
+    gap: 14px;
+    padding-bottom: 16px;
+    margin-bottom: 16px;
+    border-bottom: 1px solid var(--line);
+}
+
+.checkout-item-image { width: 64px; height: 64px; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); flex-shrink: 0; }
+.checkout-item-image img { width: 100%; height: 100%; object-fit: cover; }
+
+.checkout-item-info h3 { font-size: 14px; font-family: var(--font-body); color: var(--paper); margin-bottom: 4px; }
+.checkout-item-info p { font-size: 12.5px; color: var(--steel); margin-bottom: 4px; }
+.checkout-item-info strong { color: var(--blueprint); font-family: var(--font-mono); font-size: 13px; }
+
+.empty-checkout { color: var(--steel); font-size: 14px; text-align: center; padding: 20px 0; }
+
+.checkout-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 18px;
+    margin-top: 6px;
+    border-top: 1px solid var(--line);
+    font-size: 16px;
+}
+
+.checkout-total strong { font-family: var(--font-display); font-size: 24px; color: var(--blueprint); }
+
+@media (max-width: 780px) {
+    .checkout-grid { grid-template-columns: 1fr; }
+    .checkout-card { padding: 26px; }
+    .checkout-card .form-row { grid-template-columns: 1fr; }
+    .order-summary-card { position: static; }
+}
+
+.auth-page { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 40px 20px; background: radial-gradient(ellipse at 20% 20%, rgba(79,209,255,.08), transparent 55%); }
